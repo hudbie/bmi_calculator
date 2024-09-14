@@ -5,43 +5,56 @@ Contains functions for calculating BMI and determining health categories
 
 def calculate_bmi(weight: float, height: float) -> float:
     """
-    Calculate BMI using weight (kg) and height (m)
+    Calculate BMI using the formula: weight (kg) / height (m) squared
     
     Args:
         weight: Weight in kilograms
         height: Height in meters
     
     Returns:
-        BMI value rounded to 1 decimal place
-    
-    Raises:
-        ValueError: If weight or height is not positive
+        BMI value rounded to 2 decimal places
     """
-    if weight <= 0 or height <= 0:
-        raise ValueError("Weight and height must be positive values")
+    if height <= 0:
+        raise ValueError("Height must be greater than 0")
+    if weight <= 0:
+        raise ValueError("Weight must be greater than 0")
     
     bmi = weight / (height ** 2)
-    return round(bmi, 1)
+    return round(bmi, 2)
 
-def get_bmi_category(bmi: float) -> tuple:
+def get_bmi_category(bmi: float) -> str:
     """
-    Determine BMI category and health recommendations
+    Determine health category based on BMI value
     
     Args:
         bmi: BMI value
     
     Returns:
-        Tuple of (category, recommendation)
+        Health category string
     """
     if bmi < 18.5:
-        return "Underweight", "Consider consulting a nutritionist for healthy weight gain"
+        return "Underweight"
     elif 18.5 <= bmi < 25:
-        return "Normal weight", "Maintain your current healthy lifestyle"
+        return "Normal weight"
     elif 25 <= bmi < 30:
-        return "Overweight", "Consider increasing physical activity and balanced diet"
-    elif 30 <= bmi < 35:
-        return "Obesity Class I", "Consult healthcare provider for weight management plan"
-    elif 35 <= bmi < 40:
-        return "Obesity Class II", "Seek medical advice for comprehensive weight management"
+        return "Overweight"
     else:
-        return "Obesity Class III", "Urgent medical consultation recommended"
+        return "Obese"
+
+def get_health_recommendation(category: str) -> str:
+    """
+    Provide health recommendations based on BMI category
+    
+    Args:
+        category: BMI category string
+    
+    Returns:
+        Health recommendation string
+    """
+    recommendations = {
+        "Underweight": "Recommendation: Consider increasing calorie intake with nutrient-rich foods and strength training to build muscle mass.",
+        "Normal weight": "Recommendation: Maintain your current healthy lifestyle with balanced diet and regular exercise.",
+        "Overweight": "Recommendation: Consider moderate calorie reduction and increase physical activity. Consult healthcare provider for personalized plan.",
+        "Obese": "Recommendation: Seek medical advice for comprehensive weight management plan including diet, exercise, and lifestyle changes."
+    }
+    return recommendations.get(category, "No specific recommendation available.")
