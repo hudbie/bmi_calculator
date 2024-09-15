@@ -8,11 +8,11 @@ def calculate_bmi(weight: float, height: float) -> float:
     Calculate BMI using weight (kg) and height (m)
     
     Args:
-        weight (float): Weight in kilograms
-        height (float): Height in meters
+        weight: Weight in kilograms
+        height: Height in meters
     
     Returns:
-        float: BMI value rounded to 1 decimal place
+        BMI value rounded to 1 decimal place
     
     Raises:
         ValueError: If weight or height is not positive
@@ -23,39 +23,25 @@ def calculate_bmi(weight: float, height: float) -> float:
     bmi = weight / (height ** 2)
     return round(bmi, 1)
 
-def get_bmi_category(bmi: float) -> str:
+def get_bmi_category(bmi: float) -> tuple:
     """
-    Determine health category based on BMI value
+    Determine BMI category and health recommendations
     
     Args:
-        bmi (float): BMI value
+        bmi: BMI value
     
     Returns:
-        str: Health category description
+        Tuple of (category, recommendation)
     """
     if bmi < 18.5:
-        return "Underweight"
+        return "Underweight", "Consider consulting a nutritionist for healthy weight gain"
     elif 18.5 <= bmi < 25:
-        return "Normal weight"
+        return "Normal weight", "Maintain your current healthy lifestyle"
     elif 25 <= bmi < 30:
-        return "Overweight"
+        return "Overweight", "Consider increasing physical activity and balanced diet"
+    elif 30 <= bmi < 35:
+        return "Obesity Class I", "Consult healthcare provider for weight management plan"
+    elif 35 <= bmi < 40:
+        return "Obesity Class II", "Seek medical advice for comprehensive weight management"
     else:
-        return "Obese"
-
-def get_health_recommendation(category: str) -> str:
-    """
-    Provide health recommendations based on BMI category
-    
-    Args:
-        category (str): BMI category
-    
-    Returns:
-        str: Health recommendation
-    """
-    recommendations = {
-        "Underweight": "Recommendation: Consider increasing calorie intake with nutrient-rich foods and strength training",
-        "Normal weight": "Recommendation: Maintain healthy lifestyle with balanced diet and regular exercise",
-        "Overweight": "Recommendation: Consider moderate calorie reduction and increased physical activity",
-        "Obese": "Recommendation: Consult healthcare provider for personalized weight management plan"
-    }
-    return recommendations.get(category, "No specific recommendation available")
+        return "Obesity Class III", "Urgent medical consultation recommended"
