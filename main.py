@@ -1,30 +1,70 @@
 """
 Main BMI Calculator Application
-Entry point for the BMI calculator program
+Provides user interface for BMI calculation
 """
 
-from bmi_calculator import calculate_bmi, get_bmi_category
-from user_interface import get_user_input, display_results
+from bmi_calculator import calculate_bmi, get_bmi_category, get_health_recommendation
+
+def get_user_input() -> tuple:
+    """
+    Get weight and height input from user with validation
+    
+    Returns:
+        Tuple of (weight, height)
+    """
+    print("=== BMI Calculator ===")
+    print("Please enter your details:")
+    
+    while True:
+        try:
+            weight = float(input("Enter your weight in kilograms: "))
+            if weight <= 0:
+                print("Weight must be positive. Please try again.")
+                continue
+            break
+        except ValueError:
+            print("Please enter a valid number for weight.")
+    
+    while True:
+        try:
+            height = float(input("Enter your height in meters: "))
+            if height <= 0:
+                print("Height must be positive. Please try again.")
+                continue
+            break
+        except ValueError:
+            print("Please enter a valid number for height.")
+    
+    return weight, height
+
+def display_results(bmi: float, category: str, recommendation: str):
+    """
+    Display BMI calculation results in a formatted way
+    
+    Args:
+        bmi: Calculated BMI value
+        category: BMI category
+        recommendation: Health recommendation
+    """
+    print("\n" + "="*50)
+    print("BMI CALCULATION RESULTS")
+    print("="*50)
+    print(f"Your BMI: {bmi}")
+    print(f"Category: {category}")
+    print(f"\n{recommendation}")
+    print("="*50)
 
 def main():
     """
-    Main function to run the BMI calculator application
+    Main function to run the BMI calculator
     """
-    print("Welcome to the BMI Calculator!")
-    print("This tool calculates your Body Mass Index and provides health recommendations.\n")
-    
     try:
-        # Get user input
         weight, height = get_user_input()
-        
-        # Calculate BMI
         bmi = calculate_bmi(weight, height)
+        category = get_bmi_category(bmi)
+        recommendation = get_health_recommendation(category)
         
-        # Get category and recommendation
-        category, recommendation = get_bmi_category(bmi)
-        
-        # Display results
-        display_results(weight, height, bmi, category, recommendation)
+        display_results(bmi, category, recommendation)
         
     except KeyboardInterrupt:
         print("\n\nProgram interrupted by user. Goodbye!")
