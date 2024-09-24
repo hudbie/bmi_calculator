@@ -1,22 +1,21 @@
 """
-Test Module for BMI Calculator
-Unit tests for BMI calculation functions
+Unit tests for BMI Calculator
 """
 
 import unittest
-from bmi_calculator import calculate_bmi, get_bmi_category
+from bmi_calculator import calculate_bmi, get_bmi_category, get_health_recommendation
 
 class TestBMICalculator(unittest.TestCase):
     
     def test_calculate_bmi_normal(self):
         """Test BMI calculation with normal values"""
-        self.assertEqual(calculate_bmi(70, 1.75), 22.9)
-        self.assertEqual(calculate_bmi(60, 1.65), 22.0)
+        self.assertEqual(calculate_bmi(70, 1.75), 22.86)
+        self.assertEqual(calculate_bmi(60, 1.65), 22.04)
     
     def test_calculate_bmi_edge_cases(self):
         """Test BMI calculation with edge cases"""
-        self.assertEqual(calculate_bmi(1, 1), 1.0)
-        self.assertEqual(calculate_bmi(100, 2), 25.0)
+        self.assertEqual(calculate_bmi(1, 1), 1.00)
+        self.assertEqual(calculate_bmi(100, 2), 25.00)
     
     def test_calculate_bmi_invalid_input(self):
         """Test BMI calculation with invalid input"""
@@ -25,27 +24,29 @@ class TestBMICalculator(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_bmi(70, 0)
         with self.assertRaises(ValueError):
-            calculate_bmi(-5, 1.75)
+            calculate_bmi(-50, 1.75)
     
-    def test_bmi_categories(self):
-        """Test BMI category classification"""
-        # Underweight
-        self.assertEqual(get_bmi_category(17.0)[0], "Underweight")
+    def test_get_bmi_category(self):
+        """Test BMI category determination"""
+        self.assertEqual(get_bmi_category(17.5), "Underweight")
+        self.assertEqual(get_bmi_category(20.0), "Normal weight")
+        self.assertEqual(get_bmi_category(27.5), "Overweight")
+        self.assertEqual(get_bmi_category(32.0), "Obese")
+        self.assertEqual(get_bmi_category(18.5), "Normal weight")
+        self.assertEqual(get_bmi_category(25.0), "Overweight")
+        self.assertEqual(get_bmi_category(30.0), "Obese")
+    
+    def test_get_health_recommendation(self):
+        """Test health recommendations for each category"""
+        categories = ["Underweight", "Normal weight", "Overweight", "Obese"]
+        for category in categories:
+            recommendation = get_health_recommendation(category)
+            self.assertIsInstance(recommendation, str)
+            self.assertTrue(len(recommendation) > 0)
+            self.assertTrue(recommendation.startswith("Recommendation:"))
         
-        # Normal weight
-        self.assertEqual(get_bmi_category(22.0)[0], "Normal weight")
-        
-        # Overweight
-        self.assertEqual(get_bmi_category(27.0)[0], "Overweight")
-        
-        # Obesity Class I
-        self.assertEqual(get_bmi_category(32.0)[0], "Obesity Class I")
-        
-        # Obesity Class II
-        self.assertEqual(get_bmi_category(37.0)[0], "Obesity Class II")
-        
-        # Obesity Class III
-        self.assertEqual(get_bmi_category(42.0)[0], "Obesity Class III")
+        # Test unknown category
+        self.assertEqual(get_health_recommendation("Unknown"), "No specific recommendation available.")
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()
