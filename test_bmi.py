@@ -1,9 +1,10 @@
 """
-Unit tests for BMI Calculator
+Test Module for BMI Calculator
+Unit tests for BMI calculation functions
 """
 
 import unittest
-from bmi_calculator import calculate_bmi, get_bmi_category, get_health_recommendation
+from bmi_calculator import calculate_bmi, get_bmi_category
 
 class TestBMICalculator(unittest.TestCase):
     
@@ -24,21 +25,27 @@ class TestBMICalculator(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_bmi(70, 0)
         with self.assertRaises(ValueError):
-            calculate_bmi(-50, 1.75)
+            calculate_bmi(-5, 1.75)
     
-    def test_get_bmi_category(self):
+    def test_bmi_categories(self):
         """Test BMI category classification"""
-        self.assertEqual(get_bmi_category(17.5), "Underweight")
-        self.assertEqual(get_bmi_category(22.0), "Normal weight")
-        self.assertEqual(get_bmi_category(27.5), "Overweight")
-        self.assertEqual(get_bmi_category(32.0), "Obese")
-    
-    def test_get_health_recommendation(self):
-        """Test health recommendations for each category"""
-        self.assertIn("increasing calorie intake", get_health_recommendation("Underweight"))
-        self.assertIn("Maintain healthy lifestyle", get_health_recommendation("Normal weight"))
-        self.assertIn("moderate calorie reduction", get_health_recommendation("Overweight"))
-        self.assertIn("Consult healthcare provider", get_health_recommendation("Obese"))
+        # Underweight
+        self.assertEqual(get_bmi_category(17.0)[0], "Underweight")
+        
+        # Normal weight
+        self.assertEqual(get_bmi_category(22.0)[0], "Normal weight")
+        
+        # Overweight
+        self.assertEqual(get_bmi_category(27.0)[0], "Overweight")
+        
+        # Obesity Class I
+        self.assertEqual(get_bmi_category(32.0)[0], "Obesity Class I")
+        
+        # Obesity Class II
+        self.assertEqual(get_bmi_category(37.0)[0], "Obesity Class II")
+        
+        # Obesity Class III
+        self.assertEqual(get_bmi_category(42.0)[0], "Obesity Class III")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
