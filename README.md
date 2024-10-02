@@ -1,74 +1,82 @@
-## BMI Calculator - Usage Guide
+## BMI Calculator - How to Use
 
 ### Overview
-This Python application calculates Body Mass Index (BMI) and provides health category recommendations based on WHO standards.
+This is a simple Python application that calculates Body Mass Index (BMI) and provides health category recommendations based on the result.
 
 ### Files Structure
-- `bmi_calculator.py` - Core BMI calculation logic and category classification
-- `user_interface.py` - Handles user input/output and display formatting
-- `main.py` - Main application entry point
-- `test_bmi.py` - Unit tests for the BMI calculator functions
+- `bmi_calculator.py` - Core BMI calculation functions
+- `main.py` - Main application with user interface
+- `test_bmi.py` - Unit tests for the BMI calculator
+- `requirements.txt` - Project dependencies (none required)
 
-### Requirements
-- Python 3.6 or higher
-- No external dependencies required
+### Installation
+1. Ensure you have Python 3.6 or higher installed
+2. Download all the Python files to the same directory
+3. No additional packages required
 
-### How to Use
+### Running the Application
 
-1. **Run the Application:**
-   ```bash
-   python main.py
-   ```
+#### Method 1: Run the main application
+```bash
+python main.py
+```
 
-2. **Input Your Data:**
-   - Enter your weight in kilograms (e.g., 70)
-   - Enter your height in meters (e.g., 1.75)
+#### Method 2: Use the BMI calculator in your own code
+```python
+from bmi_calculator import calculate_bmi, get_bmi_category, get_health_recommendation
 
-3. **View Results:**
-   The program will display:
-   - Your calculated BMI
-   - Your BMI category (Underweight, Normal weight, etc.)
-   - Health recommendations
+# Calculate BMI
+bmi = calculate_bmi(70, 1.75)  # 70kg, 1.75m height
+
+# Get category and recommendation
+category = get_bmi_category(bmi)
+recommendation = get_health_recommendation(category)
+
+print(f"BMI: {bmi}, Category: {category}")
+print(recommendation)
+```
+
+#### Method 3: Run unit tests
+```bash
+python test_bmi.py
+```
+
+### Input Requirements
+- **Weight**: Enter in kilograms (kg)
+- **Height**: Enter in meters (m)
+  - Example: 1.75 meters = 175 cm
+
+### BMI Categories
+- **Underweight**: BMI < 18.5
+- **Normal weight**: 18.5 ≤ BMI < 25
+- **Overweight**: 25 ≤ BMI < 30
+- **Obese**: BMI ≥ 30
+
+### Features
+- Input validation for positive numbers
+- Error handling for invalid inputs
+- Clear health recommendations for each category
+- Unit tests for reliability
+- Clean, modular code structure
+
+### Notes
+- BMI is a screening tool, not a diagnostic measure
+- Consult healthcare professionals for personalized advice
+- BMI may not accurately reflect body composition for athletes, elderly, or certain ethnic groups
 
 ### Example Usage
 ```
-Welcome to the BMI Calculator!
-This tool calculates your Body Mass Index and provides health recommendations.
-
+=== BMI Calculator ===
+Please enter your details:
 Enter your weight in kilograms: 70
 Enter your height in meters: 1.75
 
 ==================================================
 BMI CALCULATION RESULTS
 ==================================================
-Weight: 70 kg
-Height: 1.75 m
-BMI: 22.9
+Your BMI: 22.86
 Category: Normal weight
-Recommendation: Maintain your current healthy lifestyle
+
+Recommendation: Maintain your current healthy lifestyle with balanced diet and regular exercise.
 ==================================================
 ```
-
-### BMI Categories
-- **Underweight**: BMI < 18.5
-- **Normal weight**: 18.5 ≤ BMI < 25
-- **Overweight**: 25 ≤ BMI < 30
-- **Obesity Class I**: 30 ≤ BMI < 35
-- **Obesity Class II**: 35 ≤ BMI < 40
-- **Obesity Class III**: BMI ≥ 40
-
-### Running Tests
-To verify the functionality, run:
-```bash
-python test_bmi.py
-```
-
-### Notes
-- Weight must be in kilograms
-- Height must be in meters
-- The application includes input validation for positive numbers
-- Results are rounded to one decimal place
-- Health recommendations are based on standard medical guidelines
-
-### Disclaimer
-This tool provides general health information and should not replace professional medical advice. Always consult healthcare providers for personalized health guidance.
