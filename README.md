@@ -1,32 +1,36 @@
-## BMI Calculator - Usage Instructions
+## BMI Calculator - Usage Guide
 
 ### Overview
-This is a simple Python application that calculates Body Mass Index (BMI) and provides health category recommendations based on the result.
+This Python application calculates Body Mass Index (BMI) and provides health category recommendations based on WHO standards.
 
-### Files Description
-1. **`bmi_calculator.py`** - Core BMI calculation functions
-2. **`main.py`** - Main application with user interface
-3. **`test_bmi.py`** - Unit tests for verification
-4. **`requirements.txt`** - Project dependencies (none required)
+### Files Structure
+- `bmi_calculator.py` - Core BMI calculation logic and category classification
+- `user_interface.py` - Handles user input/output and display formatting
+- `main.py` - Main application entry point
+- `test_bmi.py` - Unit tests for the BMI calculator functions
+
+### Requirements
+- Python 3.6 or higher
+- No external dependencies required
 
 ### How to Use
 
-#### Basic Usage
-1. Run the main application:
+1. **Run the Application:**
    ```bash
    python main.py
    ```
 
-2. Follow the prompts:
+2. **Input Your Data:**
    - Enter your weight in kilograms (e.g., 70)
    - Enter your height in meters (e.g., 1.75)
 
-3. View your results including:
-   - Your BMI value
-   - Health category
-   - Personalized recommendation
+3. **View Results:**
+   The program will display:
+   - Your calculated BMI
+   - Your BMI category (Underweight, Normal weight, etc.)
+   - Health recommendations
 
-#### Example Output
+### Example Usage
 ```
 Welcome to the BMI Calculator!
 This tool calculates your Body Mass Index and provides health recommendations.
@@ -37,30 +41,34 @@ Enter your height in meters: 1.75
 ==================================================
 BMI CALCULATION RESULTS
 ==================================================
-Your BMI: 22.9
+Weight: 70 kg
+Height: 1.75 m
+BMI: 22.9
 Category: Normal weight
-Health Advice: Recommendation: Maintain healthy lifestyle with balanced diet and regular exercise
+Recommendation: Maintain your current healthy lifestyle
 ==================================================
-```
-
-### Running Tests
-To verify the functionality, run the unit tests:
-```bash
-python test_bmi.py
 ```
 
 ### BMI Categories
 - **Underweight**: BMI < 18.5
 - **Normal weight**: 18.5 ≤ BMI < 25
 - **Overweight**: 25 ≤ BMI < 30
-- **Obese**: BMI ≥ 30
+- **Obesity Class I**: 30 ≤ BMI < 35
+- **Obesity Class II**: 35 ≤ BMI < 40
+- **Obesity Class III**: BMI ≥ 40
 
-### Requirements
-- Python 3.6 or higher
-- No external libraries required
+### Running Tests
+To verify the functionality, run:
+```bash
+python test_bmi.py
+```
 
 ### Notes
-- Weight should be entered in kilograms (kg)
-- Height should be entered in meters (m)
-- The application includes input validation and error handling
-- Results are for informational purposes only - consult healthcare professionals for medical advice
+- Weight must be in kilograms
+- Height must be in meters
+- The application includes input validation for positive numbers
+- Results are rounded to one decimal place
+- Health recommendations are based on standard medical guidelines
+
+### Disclaimer
+This tool provides general health information and should not replace professional medical advice. Always consult healthcare providers for personalized health guidance.
